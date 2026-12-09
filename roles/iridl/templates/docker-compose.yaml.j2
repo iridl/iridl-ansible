@@ -69,7 +69,7 @@ services:
 
 {% if fbfmaproom_present %}
   fbfmaproom:
-    image: fbfmaproom:latest
+    image: fbfmaproom:{{fbfmaproom_version}}
     pull_policy: never
     container_name: "{{ compose_project_name }}_fbfmaproom_1"
     expose:
