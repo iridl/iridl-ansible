@@ -1,6 +1,6 @@
 services:
   squid:
-    image: iridl/dlsquid:{{dlsquid_version}}
+    image: ghcr.io/iridl/dlsquid:{{dlsquid_version}}
     container_name: "{{ compose_project_name }}_squid_1"
     ports:
       - "{{dl_http_port}}:80"
@@ -27,7 +27,7 @@ services:
         read_only: false
 
   maproom:
-    image: iridl/maproom-base:{{maproom_base_version}}
+    image: ghcr.io/iridl/maproom-base:{{maproom_base_version}}
     container_name: "{{ compose_project_name }}_maproom_1"
     user: "{{maproom_uid}}:{{maproom_uid}}"
     expose:
@@ -82,7 +82,7 @@ services:
 {% endif %}
 
   postgres:
-    image: iridl/ingriddb:{{ingriddb_version}}
+    image: ghcr.io/iridl/ingriddb:{{ingriddb_version}}
     container_name: "{{ compose_project_name }}_postgres_1"
     ports:
       - 127.0.0.1:5432:5432
@@ -98,7 +98,7 @@ services:
     restart: always
 
   ingrid:
-    image: iridl/ingrid:{{ingrid_version}}
+    image: ghcr.io/iridl/ingrid:{{ingrid_version}}
     container_name: "{{ compose_project_name }}_ingrid_1"
     expose:
       - 80

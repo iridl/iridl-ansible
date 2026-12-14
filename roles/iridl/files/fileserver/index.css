@@ -136,6 +136,25 @@ body::before {
   vertical-align: 0.5em;
 }
 
+/* Custom header row under the title, filled by index.js from
+ * fileserver_custom_html. Full width, with content aligned to the
+ * listing. */
+
+.customheader {
+  padding: 1rem max(var(--gutter), (100% - var(--width)) / 2);
+  border-bottom: 1px solid var(--border);
+  background: var(--primary-light);
+  color: var(--text);
+}
+
+.customheader-inner > :first-child {
+  margin-top: 0;
+}
+
+.customheader-inner > :last-child {
+  margin-bottom: 0;
+}
+
 /* Listing card */
 
 #indexlist {
@@ -281,6 +300,11 @@ td.indexcolname .season {
     padding-bottom: 1.75rem;
   }
 
+  .customheader {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
   #indexlist {
     margin-top: 1.25rem;
   }
@@ -305,6 +329,12 @@ td.indexcolname .season {
     padding: 0 0 1rem;
     background: none;
     color: var(--primary);
+  }
+
+  .customheader {
+    padding: 0 0 1rem;
+    border: 0;
+    background: none;
   }
 
   #indexlist {

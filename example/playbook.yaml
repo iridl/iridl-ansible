@@ -44,8 +44,13 @@
       - "192.168.122.4"
       - localhost
 
-    # installs apache fileserver, optional. On for testing.
+    # Install and configure apache fileserver to serve files or reports. Default is false, set to true to host files
     fileserver_present: true
+    # fileserver_title: "Reports"
+    # fileserver_url: "/reports"
+    # fileserver_dir: "/data/www/AA_Reports"
+    # HTML for a row under the title on the listing pages, e.g.
+    # fileserver_custom_html: '<p>Contact <a href="mailto:help@example.org">help@example.org</a> with questions.</p>'
 
   roles:
     # Installs the core IRIDL software. Don't remove this.

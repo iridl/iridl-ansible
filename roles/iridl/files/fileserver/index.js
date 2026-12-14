@@ -6,6 +6,7 @@
 //  - Shows folder names readably: "SouthEthiopia" as "South Ethiopia",
 //    and three-month season codes such as "OND" with their months.
 //  - Says so when a folder is empty.
+//  - Shows fileserver_custom_html, if set, in a row under the title.
 
 (function () {
   "use strict";
@@ -129,9 +130,22 @@
     }
   }
 
+  // fileserver_custom_html arrives as <template id="fileserver-custom-html">
+  // in the head; show it in its own row right after the title.
+  function customHeader(title) {
+    var tpl = document.getElementById("fileserver-custom-html");
+    if (!tpl || !tpl.content) return;
+    var row = el("div", "customheader");
+    var inner = el("div", "customheader-inner");
+    inner.appendChild(tpl.content.cloneNode(true));
+    row.appendChild(inner);
+    title.parentNode.insertBefore(row, title.nextSibling);
+  }
+
   var title = document.getElementById("indextitle");
   var table = document.getElementById("indexlist");
   var parts = title ? pathParts(title) : [];
   if (title) breadcrumb(title, parts);
+  if (title) customHeader(title);
   if (table) listing(table, parts.length === 1);
 })();

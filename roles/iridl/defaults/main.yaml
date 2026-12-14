@@ -79,3 +79,5 @@ fileserver_present: false
 fileserver_dir: "{{data_mountpoint}}/www/AA_Reports"
 fileserver_url: "/reports"
 fileserver_title: "Reports"
+# HTML shown in a row under the title banner of the listing pages; empty for none.
+fileserver_custom_html: ""
