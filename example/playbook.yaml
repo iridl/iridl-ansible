@@ -49,8 +49,10 @@
     # fileserver_title: "Reports"
     # fileserver_url: "/reports"
     # fileserver_dir: "/data/www/AA_Reports"
+    # local location of logo to use on fileserver header
+    # fileserver_logo: files/emi-logo-48px.png
     # HTML for a row under the title on the listing pages, e.g.
-    # fileserver_custom_html: '<p>Contact <a href="mailto:help@example.org">help@example.org</a> with questions.</p>'
+    # fileserver_custom_html: '<p><a href="/fbfmaproom/somali">Design Dashboard Page</a></p>'
 
   roles:
     # Installs the core IRIDL software. Don't remove this.
